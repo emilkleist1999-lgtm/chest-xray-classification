@@ -1,0 +1,20 @@
+# Dataset
+data/
+
+# Model checkpoints
+*.pth
+*.pt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
