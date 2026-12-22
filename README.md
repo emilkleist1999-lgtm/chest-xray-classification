@@ -1,85 +1,204 @@
-Chest X-ray Classification using CNN
+# Chest X-ray Classification Using a Convolutional Neural Network
 
-Project Overview
+A deep learning project developed as part of the MSc Data Science programme at the University of Southern Denmark (SDU).
 
-This project explores the use of a Convolutional Neural Network (CNN) to classify chest X-ray images into two categories: Normal and Pneumonia.
+## Project Overview
 
-The project was developed as part of a group project during the MSc Data Science programme at the University of Southern Denmark (SDU).
+This project focuses on binary classification of chest X-ray images using a custom Convolutional Neural Network (CNN) implemented in PyTorch.
 
-Model
+The objective was to develop a model capable of distinguishing between chest X-ray images of healthy children and children with pneumonia, while achieving high classification accuracy with a small and computationally efficient architecture.
 
-The project uses a custom CNN architecture implemented in PyTorch.
+The project was completed as part of the **Deep Learning Summer Course – Summer 2026**.
 
-Goal: To get a test accuracy of at least 95%, with the lowest amount of parameters.
+## Project Objectives
 
-Input images: 64 × 64 pixels
+The main objectives were to:
 
-Input channels: 1 (grayscale)
+- Develop a custom CNN architecture without using pretrained networks.
+- Apply image preprocessing and data augmentation.
+- Achieve more than 95% accuracy on the test dataset.
+- Minimize model complexity and the number of trainable parameters.
+- Visualize training performance and learned features.
 
-Output classes: Normal and Pneumonia
+## Dataset
 
-Optimizer: Adam
+The dataset consists of chest X-ray images of children aged 1–5 years from the **Guangzhou Women and Children's Medical Center**.
 
-Loss function: Cross-Entropy Loss
+The original dataset contains:
+- 1,100 images of healthy children (Normal).
+- 1,100 images of children with pneumonia (Pneumonia).
 
-Early stopping based on validation loss
+The dataset was provided through the course materials on SDU's ItsLearning platform.
 
-Results
+The images were organized into three subsets:
 
-The model achieved the following results on the test dataset:
+- Training
+- Validation
+- Testing
 
-Accuracy
+Each subset contains two classes: `normal` and `pneumonia`.
 
-96.68%
+**Note:** The dataset is not included in this repository. The original images were provided for the course assignment. Please refer to the original dataset source and its applicable terms before redistributing the data.
 
-ROC AUC
+## Model Architecture
 
-0.9922
+The project uses a custom CNN developed by Group 8.
 
-Precision (Pneumonia)
+The architecture consists of:
 
-95.29%
+1. A convolutional layer with 4 output channels.
+2. A ReLU activation function.
+3. A max-pooling layer.
+4. A flattening operation.
+5. A fully connected output layer with 2 classes.
 
-Recall (Pneumonia)
+**Model specifications:**
 
-98.18%
+| Specification | Value |
+|---|---:|
+| Input image size | 64 × 64 |
+| Input channels | 1 (grayscale) |
+| Output classes | 2 |
+| Trainable parameters | 3,570 |
+| Optimizer | Adam |
+| Learning rate | 0.0005 |
+| Batch size | 32 |
+| Maximum epochs | 50 |
+| Loss function | Cross-Entropy Loss |
+| Early stopping patience | 10 |
 
-F1-score (Pneumonia)
+No pretrained networks were used.
 
-96.72%
+## Training and Evaluation
 
-Visualizations
+Images were converted to grayscale and resized to 64 × 64 pixels.
 
-Training curves, confusion matrix, CNN filters and feature maps are available in the results/figures/ folder.
+Random rotation was applied during training as a data augmentation technique. Validation and test images were evaluated without random augmentation.
 
-Project Structure
+The model was trained using the Adam optimizer and Cross-Entropy Loss. Early stopping based on validation loss was used to reduce unnecessary training and limit overfitting.
 
-chest_xray_cnn.py: Main script for training, evaluation and visualization.
+The final model was evaluated on the held-out test dataset.
 
-requirements.txt: Python dependencies.
+## Results
 
-results/figures/: Generated visualizations.
+The model achieved the following performance on the test dataset:
 
-Installation
+| Metric | Result |
+|---|---:|
+| Test accuracy | **96.68%** |
+| ROC AUC | **0.9922** |
+| Precision – Normal | 98.14% |
+| Recall – Normal | 95.18% |
+| F1-score – Normal | 96.64% |
+| Precision – Pneumonia | 95.29% |
+| Recall – Pneumonia | 98.18% |
+| F1-score – Pneumonia | 96.72% |
 
-Install the required dependencies:
+The model correctly classified 320 out of 331 test images.
 
+### Confusion Matrix
+
+<!-- Replace the filename below with the actual confusion matrix filename. -->
+
+![Confusion Matrix](results/figures/confusion_matrix.png)
+
+## Visualizations
+
+The project includes visualizations to examine both model performance and internal CNN representations.
+
+### Training Performance
+
+<!-- Replace the filename below with the actual training plot filename. -->
+
+![Training and Validation Performance](results/figures/training_evaluation.png)
+
+### Learned Filters
+
+<!-- Replace the filename below with the actual filter visualization filename. -->
+
+![CNN Filters](results/figures/learned_filters_best_model.png)
+
+### Feature Maps
+
+<!-- Replace the filename below with the actual feature map filename. -->
+
+![Feature Maps](results/figures/feature_maps_best_model.png)
+
+## Repository Structure
+
+```text
+chest-xray-classification/
+│
+├── chest_xray_cnn.py
+├── README.md
+├── requirements.txt
+├── .gitignore
+│
+└── results/
+    └── figures/
+```
+
+## Installation and Usage
+
+### Requirements
+
+Python and the packages listed in `requirements.txt` are required.
+
+Install the dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
-Dataset
+### Dataset Setup
 
-The script expects a dataset organized into training, validation and testing folders, each containing normal and pneumonia subfolders.
+The script expects the dataset to be organized as follows:
 
-The dataset is not included in this repository. Add the dataset source and its license information here before publishing.
+```text
+data/
+└── split_data/
+    ├── training/
+    │   ├── normal/
+    │   └── pneumonia/
+    ├── validation/
+    │   ├── normal/
+    │   └── pneumonia/
+    └── testing/
+        ├── normal/
+        └── pneumonia/
+```
 
-Running the Project
+The dataset must be obtained separately and placed in the expected directory structure.
 
-Set the XRAY_DATA environment variable to the location of the split dataset, or use the default path data/split_data.
+### Run the Project
 
-Run the script:
+Run the main script:
 
+```bash
 python chest_xray_cnn.py
+```
 
-Limitations
+The script trains the model, evaluates its performance on the test dataset, and generates visualizations in the `results/` directory.
 
-This project is an educational machine learning project and is not intended for clinical use or medical diagnosis.
+## Limitations
+
+This project was developed for educational purposes as part of a university course.
+
+The model was evaluated on a specific dataset of pediatric chest X-ray images. Its performance should not be assumed to generalize to other populations, hospitals, imaging equipment, or clinical settings.
+
+The model is not intended for clinical use or medical diagnosis.
+
+## Contributors
+
+This project was developed collaboratively by Group 8. All group members contributed equally to the development of the code, model architecture, and project work.
+
+- Emil Kleist Nielsen
+- Kasper H. Larsen
+- Katarina S. Pedersen
+- Nellie P. Eller
+
+## Course
+
+**Deep Learning Summer Course – Summer 2026**  
+MSc Data Science  
+University of Southern Denmark (SDU)
